@@ -54,7 +54,6 @@ Każdy skrypt można też wywołać niezależnie z katalogu `scripts/`.
 | `scripts/04_auth_log_sentinel.py` | Analiza logów SSH (`/var/log/auth.log` lub `journalctl`), próg nieudanych logowań, opcjonalna geolokalizacja IP i skrypt blokad UFW/iptables. |
 | `scripts/05_docker_host_cleaner.sh` | Przegląd i czyszczenie zatrzymanych kontenerów, wiszących obrazów, cache'u budowania; opcjonalnie osierocone wolumeny. |
 | `scripts/06_ssl_domain_inspector.py` | Kontrola certyfikatów TLS: data ważności, wystawca, wersja protokołu, progi ostrzeżeń. |
-| `PUBLICATION_CALENDAR.md` | Harmonogram publikacji skryptów (portfolio). |
 | `.github/workflows/ci.yml` | GitHub Actions: weryfikacja składni i testy automatyczne. |
 
 ---

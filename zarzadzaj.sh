@@ -2,15 +2,14 @@
 # ==============================================================================
 # Nazwa skryptu : zarzadzaj.sh
 # Opis          : Główny panel kontrolny (Centrum Dowodzenia) narzędzi SysAdmin.
-#                 Umożliwia interaktywne uruchamianie każdego skryptu,
-#                 sprawdzanie kalendarza publikacji oraz podgląd wyników.
+#                 Umożliwia interaktywne uruchamianie każdego skryptu
+#                 oraz podgląd wyników.
 # Autor         : Dariusz Kisiel (xBestia2004)
 # ==============================================================================
 
 set -euo pipefail
 
 SKRYPTY_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/scripts"
-KALENDARZ_PLIK="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/PUBLICATION_CALENDAR.md"
 
 # Kolory interfejsu
 K_RESET="\033[0m"
@@ -46,10 +45,9 @@ menu_glowne() {
         echo -e "  ${K_ZIELONY}[5]${K_RESET} 🐳 Posprzątaj i zoptymalizuj Dockera    ${K_SZARY}(05_docker_host_cleaner.sh)${K_RESET}"
         echo -e "  ${K_ZIELONY}[6]${K_RESET} 🌐 Sprawdź certyfikaty domen (SSL)      ${K_SZARY}(06_ssl_domain_inspector.py)${K_RESET}"
         echo ""
-        echo -e "  ${K_ZOLTY}[7]${K_RESET} 📅 Pokaż kalendarz publikacji na ten tydzień"
         echo -e "  ${K_CZERWONY}[0]${K_RESET} 🚪 Wyjście z programu"
         echo ""
-        read -rp "Twój wybór [0-7]: " wybor
+        read -rp "Twój wybór [0-6]: " wybor
 
         case "$wybor" in
             1)
@@ -111,20 +109,8 @@ menu_glowne() {
                 echo ""
                 read -rp "Naciśnij [Enter], aby wrócić do menu..." _
                 ;;
-            7)
-                echo ""
-                if [[ -f "$KALENDARZ_PLIK" ]]; then
-                    echo -e "${K_POGRUBIENIE}Zawartość kalendarza publikacji:${K_RESET}"
-                    echo "----------------------------------------------------------------"
-                    head -n 45 "$KALENDARZ_PLIK"
-                    echo "----------------------------------------------------------------"
-                    echo -e "${K_SZARY}(Pełny plik znajduje się w: $KALENDARZ_PLIK)${K_RESET}"
-                fi
-                echo ""
-                read -rp "Naciśnij [Enter], aby wrócić do menu..." _
-                ;;
             0)
-                echo -e "${K_ZIELONY}Do zobaczenia! Powodzenia w rozwijaniu portfolio!${K_RESET}"
+                echo -e "${K_ZIELONY}Do zobaczenia!${K_RESET}"
                 exit 0
                 ;;
             *)
